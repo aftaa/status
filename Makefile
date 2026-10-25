@@ -62,3 +62,21 @@ deploy:
 	$(COMPOSE_PROD) exec $(PHP_CONTAINER) php bin/console cache:warmup --env=prod
 
 	@echo "=== 🎉 Деплой успешно завершен! Проект готов к работе ==="
+
+text:
+	{ \
+		find config -name "*.yaml" -print0 ; \
+		find src -name "*.php" -print0 ; \
+		find templates -name "*.twig" -print0 ; \
+		find tests -name "*.php" -print0 ; \
+#		find assets -name "app.js" -print0 ; \
+#		find assets -name "player.js" -print0 ; \
+#		find assets -name "upload.js" -print0 ; \
+#		find assets -name "mix.list.js" -print0 ; \
+#		find assets -name "mix.show.js" -print0 ; \
+#		find assets/styles -name "*.scss" -print0 ; \
+		find docker/php -name "Dockerfile" -print0 ; \
+		find . -name "docker-compose.yml" -print0 ; \
+		find . -name "Makefile" -print0 ; \
+#		find . -name "importmap.php" -print0 ; \
+	} | xargs -0 -I {} sh -c 'echo "=== {} ===" && cat "{}" && echo ""' > /home/max/www/mayachok.php-code.txt

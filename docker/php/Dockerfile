@@ -6,7 +6,11 @@ FROM php:8.5-fpm AS base
 RUN apt-get update
 
 RUN apt-get install -y librabbitmq-dev
-RUN pecl install amqp && docker-php-ext-enable amqp
+#RUN pecl install amqp && docker-php-ext-enable amqp
+
+RUN curl -fL --output /tmp/pie.phar https://github.com/php/pie/releases/latest/download/pie.phar \
+    && chmod +x /tmp/pie.phar \
+    && mv /tmp/pie.phar /usr/local/bin/pie
 
 RUN apt-get install -y --no-install-recommends \
     curl \
@@ -23,8 +27,13 @@ RUN apt-get install -y --no-install-recommends \
     && docker-php-ext-install -j$(nproc) intl pdo pdo_mysql zip \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-RUN printf "no\n" | pecl install redis && docker-php-ext-enable redis
-RUN pecl install mongodb && docker-php-ext-enable mongodb
+RUN pie install php-amqp/php-amqp:^2.2
+
+#RUN printf "no\n" | pecl install redis && docker-php-ext-enable redis
+RUN pie install pie-extensions/redis
+
+#RUN pecl install mongodb && docker-php-ext-enable mongodb
+RUN pie install mongodb/mongodb-extension
 
 COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
 
