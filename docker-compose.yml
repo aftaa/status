@@ -53,7 +53,7 @@ services:
             - data
 
     mongodb:
-        image: mongo:latest
+        image: mongo:9.0.4
         ports:
             - "8006:27017"
         volumes:
