@@ -67,6 +67,8 @@ services:
             start_period: 10s
         networks:
             - data
+        security_opt:
+            - apparmor:unconfined
 
     mercure:
         image: dunglas/mercure
